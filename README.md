@@ -2,8 +2,6 @@
 
 Predicting which telecom customers leave, and the trade-off that shows up when you stop looking at accuracy.
 
-Course project for CS475 Data Mining at MSA University, Fall 2026.
-
 ## The data
 
 IBM Telco Customer Churn sample (also on Kaggle: `blastchar/telco-customer-churn`).
@@ -65,3 +63,7 @@ python run_pipeline.py
 ```
 
 About 40 seconds on a laptop. `python make_report.py` regenerates the report afterwards.
+
+---
+
+*Written for CS475 Data Mining at MSA University, Fall 2026.*
