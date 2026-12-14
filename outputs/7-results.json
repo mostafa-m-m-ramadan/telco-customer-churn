@@ -1,0 +1,327 @@
+{
+ "playtennis_check": {
+  "gini_parent": 0.4591836734693877,
+  "entropy_parent": 0.9402859586706311,
+  "root": "Outlook"
+ },
+ "shape": [
+  7043,
+  21
+ ],
+ "dtypes_raw": {
+  "customerID": "object",
+  "gender": "object",
+  "SeniorCitizen": "int64",
+  "Partner": "object",
+  "Dependents": "object",
+  "tenure": "int64",
+  "PhoneService": "object",
+  "MultipleLines": "object",
+  "InternetService": "object",
+  "OnlineSecurity": "object",
+  "OnlineBackup": "object",
+  "DeviceProtection": "object",
+  "TechSupport": "object",
+  "StreamingTV": "object",
+  "StreamingMovies": "object",
+  "Contract": "object",
+  "PaperlessBilling": "object",
+  "PaymentMethod": "object",
+  "MonthlyCharges": "float64",
+  "TotalCharges": "object",
+  "Churn": "object"
+ },
+ "blank_totalcharges": 11,
+ "missing_raw": {},
+ "attribute_types": {
+  "customerID": "identifier (dropped, no predictive meaning)",
+  "gender/Partner/Dependents/PhoneService/PaperlessBilling/MultipleLines/InternetService/OnlineSecurity/OnlineBackup/DeviceProtection/TechSupport/StreamingTV/StreamingMovies/PaymentMethod": "nominal",
+  "SeniorCitizen": "nominal (0/1 flag stored as int)",
+  "Contract": "ordinal (Month-to-month < One year < Two year)",
+  "tenure": "ratio (months)",
+  "MonthlyCharges": "ratio",
+  "TotalCharges": "ratio",
+  "Churn": "nominal target (Yes/No)"
+ },
+ "missing_totalcharges_rows": 11,
+ "missing_tenure_values": [
+  0
+ ],
+ "duplicates_found": 22,
+ "rows_after_dedup": 7021,
+ "iqr_outliers": {
+  "tenure": 0,
+  "MonthlyCharges": 0,
+  "TotalCharges": 0
+ },
+ "pca": {
+  "n_onehot_cols": 30,
+  "pcs_for_80": 10,
+  "pcs_for_90": 15,
+  "pc1": 0.3312846848648733,
+  "pc2": 0.11979034413635034
+ },
+ "class_counts": {
+  "No": 5164,
+  "Yes": 1857
+ },
+ "majority_share": 0.7355077624270047,
+ "imbalanced": true,
+ "describe": {
+  "count": {
+   "tenure": 7021.0,
+   "MonthlyCharges": 7021.0,
+   "TotalCharges": 7021.0
+  },
+  "mean": {
+   "tenure": 32.47,
+   "MonthlyCharges": 64.85,
+   "TotalCharges": 2286.77
+  },
+  "std": {
+   "tenure": 24.53,
+   "MonthlyCharges": 30.07,
+   "TotalCharges": 2266.86
+  },
+  "min": {
+   "tenure": 0.0,
+   "MonthlyCharges": 18.25,
+   "TotalCharges": 0.0
+  },
+  "25%": {
+   "tenure": 9.0,
+   "MonthlyCharges": 35.75,
+   "TotalCharges": 403.35
+  },
+  "50%": {
+   "tenure": 29.0,
+   "MonthlyCharges": 70.4,
+   "TotalCharges": 1400.55
+  },
+  "75%": {
+   "tenure": 55.0,
+   "MonthlyCharges": 89.9,
+   "TotalCharges": 3801.7
+  },
+  "max": {
+   "tenure": 72.0,
+   "MonthlyCharges": 118.75,
+   "TotalCharges": 8684.8
+  },
+  "median": {
+   "tenure": 29.0,
+   "MonthlyCharges": 70.4,
+   "TotalCharges": 1400.55
+  },
+  "mode": {
+   "tenure": 1.0,
+   "MonthlyCharges": 20.05,
+   "TotalCharges": 0.0
+  }
+ },
+ "churn_rate_by_contract": {
+  "Month-to-month": 0.426,
+  "One year": 0.113,
+  "Two year": 0.028
+ },
+ "churn_rate_by_internet": {
+  "DSL": 0.189,
+  "Fiber optic": 0.418,
+  "No": 0.072
+ },
+ "mean_by_churn": {
+  "tenure": {
+   "No": 37.64,
+   "Yes": 18.09
+  },
+  "MonthlyCharges": {
+   "No": 61.34,
+   "Yes": 74.6
+  },
+  "TotalCharges": {
+   "No": 2554.81,
+   "Yes": 1541.38
+  }
+ },
+ "split": {
+  "train": 5617,
+  "train_balanced": 8276,
+  "test": 1404,
+  "test_churn_share": 0.2692307692307692
+ },
+ "cost_matrix": "FN(churner predicted stay)=5, FP=1",
+ "test_results": {
+  "Tree (Gini)": {
+   "confusion_matrix[[TP,FN],[FP,TN]]": [
+    [
+     301,
+     77
+    ],
+    [
+     325,
+     701
+    ]
+   ],
+   "accuracy": 0.7136752136752137,
+   "precision": 0.48083067092651754,
+   "recall": 0.7962962962962963,
+   "f1": 0.599601593625498,
+   "cost": 710.0,
+   "fit_seconds": 1.2,
+   "root_split": "Node(Contract -> ['Month-to-month', 'One year', 'Two year'])",
+   "depth": 6
+  },
+  "Tree (Entropy)": {
+   "confusion_matrix[[TP,FN],[FP,TN]]": [
+    [
+     304,
+     74
+    ],
+    [
+     329,
+     697
+    ]
+   ],
+   "accuracy": 0.7129629629629629,
+   "precision": 0.4802527646129542,
+   "recall": 0.8042328042328042,
+   "f1": 0.6013847675568744,
+   "cost": 699.0,
+   "fit_seconds": 1.1,
+   "root_split": "Node(Contract -> ['Month-to-month', 'One year', 'Two year'])",
+   "depth": 6
+  },
+  "Logistic Regression": {
+   "confusion_matrix[[TP,FN],[FP,TN]]": [
+    [
+     318,
+     60
+    ],
+    [
+     293,
+     733
+    ]
+   ],
+   "accuracy": 0.7485754985754985,
+   "precision": 0.5204582651391162,
+   "recall": 0.8412698412698413,
+   "f1": 0.6430738119312437,
+   "cost": 593.0,
+   "fit_seconds": 0.0
+  },
+  "Baseline (always 'No')": {
+   "accuracy": 0.7307692307692307,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "cost": 1890.0
+  },
+  "Tree (Gini), no oversampling (reference)": {
+   "accuracy": 0.7770655270655271,
+   "precision": 0.5958702064896755,
+   "recall": 0.5343915343915344,
+   "f1": 0.5634588563458856,
+   "cost": 1017.0,
+   "confusion_matrix[[TP,FN],[FP,TN]]": [
+    [
+     202,
+     176
+    ],
+    [
+     137,
+     889
+    ]
+   ]
+  }
+ },
+ "cv_5fold": {
+  "Tree (Gini)": {
+   "acc_folds": [
+    0.7139,
+    0.735,
+    0.7265,
+    0.7258,
+    0.7251
+   ],
+   "acc_mean": 0.7252544331903763,
+   "acc_std": 0.006738924436552512,
+   "f1_mean": 0.600541139660159,
+   "f1_std": 0.01809689495931707
+  },
+  "Tree (Entropy)": {
+   "acc_folds": [
+    0.7132,
+    0.7407,
+    0.7315,
+    0.7315,
+    0.7358
+   ],
+   "acc_mean": 0.7305251898490333,
+   "acc_std": 0.009325609563649572,
+   "f1_mean": 0.6074252272198986,
+   "f1_std": 0.01651553895830523
+  },
+  "Logistic Regression": {
+   "acc_folds": [
+    0.7502,
+    0.7386,
+    0.7486,
+    0.7322,
+    0.7642
+   ],
+   "acc_mean": 0.7467592339122588,
+   "acc_std": 0.010948979140524315,
+   "f1_mean": 0.6267221616196056,
+   "f1_std": 0.0268512743163828
+  }
+ },
+ "learning_curve": {
+  "Tree (Gini)": {
+   "sizes": [
+    561,
+    1404,
+    2808,
+    4212,
+    5617
+   ],
+   "train_f1": [
+    0.8651817116060962,
+    0.8535031847133757,
+    0.8357466063348418,
+    0.8341573033707865,
+    0.8136899365367182
+   ],
+   "val_f1": [
+    0.5011876484560569,
+    0.5656779661016951,
+    0.6125385405960945,
+    0.5882352941176471,
+    0.6108374384236454
+   ]
+  },
+  "Logistic Regression": {
+   "sizes": [
+    561,
+    1404,
+    2808,
+    4212,
+    5617
+   ],
+   "train_f1": [
+    0.7807606263982103,
+    0.7822014051522249,
+    0.7648022466651065,
+    0.7816304515333641,
+    0.7773016792125073
+   ],
+   "val_f1": [
+    0.6125385405960945,
+    0.6386036960985626,
+    0.6456852791878173,
+    0.6428571428571428,
+    0.6450304259634889
+   ]
+  }
+ },
+ "unseen_category_fallback_works": true
+}

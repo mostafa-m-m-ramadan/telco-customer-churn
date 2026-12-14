@@ -1,0 +1,46 @@
+[0] Play Tennis check passed: Gini(parent)=0.459, Entropy(parent)=0.940, root=Outlook for both
+[1] shape (7043, 21)
+customerID           object
+gender               object
+SeniorCitizen         int64
+Partner              object
+Dependents           object
+tenure                int64
+PhoneService         object
+MultipleLines        object
+InternetService      object
+OnlineSecurity       object
+OnlineBackup         object
+DeviceProtection     object
+TechSupport          object
+StreamingTV          object
+StreamingMovies      object
+Contract             object
+PaperlessBilling     object
+PaymentMethod        object
+MonthlyCharges      float64
+TotalCharges         object
+Churn                object
+blank TotalCharges strings: 11
+Task: Churn is a categorical label (Yes/No) with known values in every row -> supervised binary CLASSIFICATION
+rows with missing TotalCharges: 11 | their tenure values: [np.int64(0)]
+duplicate rows (ignoring customerID): 22
+features: 16 categorical + 3 numeric
+IQR outliers per numeric column: {'tenure': 0, 'MonthlyCharges': 0, 'TotalCharges': 0}
+PCA: 30 one-hot columns; 80% variance needs 10 PCs, 90% needs 15; PC1=33.1% PC2=12.0%
+class distribution: {'No': 5164, 'Yes': 1857} majority share = 73.6%
+                 count     mean      std    min     25%      50%     75%      max   median   mode
+tenure          7021.0    32.47    24.53   0.00    9.00    29.00    55.0    72.00    29.00   1.00
+MonthlyCharges  7021.0    64.85    30.07  18.25   35.75    70.40    89.9   118.75    70.40  20.05
+TotalCharges    7021.0  2286.77  2266.86   0.00  403.35  1400.55  3801.7  8684.80  1400.55   0.00
+{'Month-to-month': 0.426, 'One year': 0.113, 'Two year': 0.028} {'DSL': 0.189, 'Fiber optic': 0.418, 'No': 0.072}
+train 5617 (churn 26.3%) -> balanced train 8276 | test 1404 (churn 26.9%)
+[Tree (Gini)] {"confusion_matrix[[TP,FN],[FP,TN]]": [[301, 77], [325, 701]], "accuracy": 0.7136752136752137, "precision": 0.48083067092651754, "recall": 0.7962962962962963, "f1": 0.599601593625498, "cost": 710.0, "fit_seconds": 1.2, "root_split": "Node(Contract -> ['Month-to-month', 'One year', 'Two year'])", "depth": 6}
+[Tree (Entropy)] {"confusion_matrix[[TP,FN],[FP,TN]]": [[304, 74], [329, 697]], "accuracy": 0.7129629629629629, "precision": 0.4802527646129542, "recall": 0.8042328042328042, "f1": 0.6013847675568744, "cost": 699.0, "fit_seconds": 1.1, "root_split": "Node(Contract -> ['Month-to-month', 'One year', 'Two year'])", "depth": 6}
+[Logistic Regression] {"confusion_matrix[[TP,FN],[FP,TN]]": [[318, 60], [293, 733]], "accuracy": 0.7485754985754985, "precision": 0.5204582651391162, "recall": 0.8412698412698413, "f1": 0.6430738119312437, "cost": 593.0, "fit_seconds": 0.0}
+[Tree Gini, no oversampling] {'accuracy': 0.7770655270655271, 'precision': 0.5958702064896755, 'recall': 0.5343915343915344, 'f1': 0.5634588563458856, 'cost': 1017.0, 'confusion_matrix[[TP,FN],[FP,TN]]': [[202, 176], [137, 889]]}
+[CV Tree (Gini)] acc 0.7253+-0.0067  F1 0.6005+-0.0181
+[CV Tree (Entropy)] acc 0.7305+-0.0093  F1 0.6074+-0.0165
+[CV Logistic Regression] acc 0.7468+-0.0109  F1 0.6267+-0.0269
+unseen category fallback -> No
+done
